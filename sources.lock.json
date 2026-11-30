@@ -615,7 +615,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-services",
-      "commit": "ed5435a4e597d2d195d13c9c4b8cb2a77988b318",
+      "commit": "46b8bc24b252fee548987422bf2ebf3781c3ddbb",
       "documents": [
         "README.md",
         "docs/CHANGELOG.md",
@@ -660,7 +660,7 @@
       "assets": [],
       "hashes": {
         "README.md": "6c644848ff09ce99234213a8dc8b115a4665a9bbb9951ab6f5aa83c3e1f5678c",
-        "docs/CHANGELOG.md": "644b321f2131e3dfb936cd1cb1a82d759b1be68410f73ac555ff5a7ab5fbafab",
+        "docs/CHANGELOG.md": "92cd879357507d63342d1f11b046003ee06b1c16eb61013f3c97c2abd3c3f4ac",
         "docs/README.md": "27a26119d3548cf0dc9db078ec78c0a0c735ea03c146bc9f90fd69516fa1c110",
         "docs/configuration.md": "01ab0eaa151cbf8a0185ae83a95ae874126dc584f417bdb91772c730c683c98f",
         "docs/install-and-run/01-pick-a-mode.md": "6670335422c9b16df90604dfee2e023d6aec5d155fea8f6c7363b3db3963539e",
@@ -717,7 +717,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-plugins",
-      "commit": "3168924868f7b5ec677bf39a4736cc1fc42d35d9",
+      "commit": "d65bce94f2ca178f8e2029a52f1edf161d53220e",
       "documents": [
         "README.md",
         "docs/Actions/AddFile.md",
@@ -1060,7 +1060,7 @@
         "docs/Assertions/PathNotExists.md": "7996ea40c9d33fd6b6e0ccb428ba3c75a6306a434df0d0727d1dab4883adb1dc",
         "docs/Assertions/Text.md": "881cce2c2a71bd8cbb2d62a5ae04d4132ed0ca8c1eec6fcc0b8245cadbdbfc70",
         "docs/Assertions/WindowCount.md": "3af60fb3e496173bdfd98f19073962946550ccaf9bf3352ee3b2cccf43395a40",
-        "docs/CHANGELOG.md": "0eb5f009d3a3fb14f1788c0bfd50093854166fbfe3f1503224bd789f066aa967",
+        "docs/CHANGELOG.md": "40730c01eff3563aa7479b4c8c5ea73c5be299c488720f9e4511ef46f6d92317",
         "docs/Contents/HtmlContent.md": "aee51d00eee61e793d91d565806634520e61c4d8ab323480453b6c492e929c56",
         "docs/Contents/StaticContent.md": "4f9f73ce6cb64dc570d75adae49d51d7f6f5be281774b6a32bb84d64372dca6e",
         "docs/Contents/ValueContent.md": "9d7fccbbd79a5a31855209fb7037498cafc40791ed81fa9100164050678ab4ec",
@@ -1216,7 +1216,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/uia-driver-server",
-      "commit": "354e6ab72b577cd0d6131b2782ded42f30ce8679",
+      "commit": "949d90247145ddd937fa3ed66dcfe1ff8bc0cfe6",
       "documents": [
         "README.md",
         "docs/CHANGELOG.md",
@@ -1233,7 +1233,7 @@
       "assets": [],
       "hashes": {
         "README.md": "41d987ed80ca4714b03eb73614bb1ba1f05f4a288e5837be4726832634290045",
-        "docs/CHANGELOG.md": "66d2d78ce49a57f01f7aed60896e7ad4fc95b264222c578cb8380f644a11a07e",
+        "docs/CHANGELOG.md": "bbcceca6afe2f97dfa4eb3c802094d1186ee318d924e3d6a9afc029cf463e44c",
         "docs/endpoints.md": "d8f15bb829938102ecaea26ab297506bef4d50c82004d6c48b61a081314c244f",
         "docs/examples-csharp.md": "094cdd5c7d087b1db9a18ae852eb359a59df609127e47e005ddba3880947d4bd",
         "docs/examples-java.md": "4df0881cdf019561d76970accc61d65c023ead06ab23f21113e4d74c1356c62d",
@@ -1414,7 +1414,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-sandbox",
-      "commit": "915d9672608629cbbcbbcd579cd5523901df3d8e",
+      "commit": "bdd28c2ec8ac66c7612d28d624f5fe07d7967d0c",
       "documents": [
         "README.md",
         "docs/tutorial-cron-bot.md",
@@ -1422,7 +1422,7 @@
       ],
       "assets": [],
       "hashes": {
-        "README.md": "3d874fa8831ab75ac6818c1ba889febf350d2aa583def0bf5449bea4b1f433e6",
+        "README.md": "f5d3b7218fe51a5298f0080357be7d6255e9c6150a92ab02b3a1f92f5a70b884",
         "docs/tutorial-cron-bot.md": "fcdaa15be0d16c44f5aec6a3925a85b4451d9dc6a605dc18e5958d42f1c032f4",
         "docs/tutorial-static-bot.md": "1338f4040a9cf54780988321163fe020f239d1dfd3bf9d6b852efcd824a55eac"
       }
