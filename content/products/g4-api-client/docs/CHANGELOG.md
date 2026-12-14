@@ -4,6 +4,45 @@ All notable changes to the `G4.Api` package are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each version heading matches a GitHub release tag without
 its `v` prefix and the NuGet package version.
 
+## 2026.12.14.83
+
+### Fixed
+
+- `IAutomationClient.StopAutomation` and `IFlowsClient.StopAutomation` stop the whole automation. Before, a Stop
+  request closed only the driver of the automation: a job or a stage with its own driver kept running, the data rows
+  that waited for their turn still started, and the call returned while the run went on. Now the engine stops every
+  run of the automation id, with all its data rows, stages, jobs and Parallel lanes, and the call returns when the
+  runs have ended. It returns 1 when they are still ending after 60 seconds.
+
+### Changed
+
+- A Stop request closes only the drivers the stopped runs opened themselves. A driver a run reached with `Id(...)`
+  stays open.
+- `G4.Api` uses the engine packages 2026.12.14.115 and the G4 plugins packages 2026.12.14.186, which add the
+  `StopAutomation` action.
+
+### Removed
+
+- The cancellation sources the clients kept per automation id. Nothing in a run read them.
+
+## 2026.12.03.82
+
+### Changed
+
+- `G4.Api` uses the engine packages 2026.12.3.114 and the G4 plugins packages 2026.12.3.185.
+
+## 2026.12.02.81
+
+### Added
+
+- The `G4.Plugins.*` packages 2026.12.2.184 add the SAP replay plugins `SendSapVirtualKey`, `InvokeSapMethod` and
+  `SetSapProperty`, which run on the SAP driver, and give every workflow manifest an MCP tool title.
+
+### Changed
+
+- `G4.Api` uses the `G4.Plugins.*` packages 2026.12.2.184. The engine packages stay at 2026.11.25.113 and the
+  `G4.WebDriver*` packages at 2026.11.25.21.
+
 ## 2026.11.25.80
 
 ### Added

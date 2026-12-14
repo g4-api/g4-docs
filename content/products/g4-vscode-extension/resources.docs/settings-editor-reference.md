@@ -183,6 +183,12 @@ Each recorder card holds these fields, under `settings.recorderSettings.recorder
 | Recorder Port | `port` | `9955` | Stored as text. |
 | Mode | `mode` | `standard` | `standard`, `user32` or `coordinate`. Only the UIA driver uses it. The list is disabled for other drivers, and Save sets their mode to `standard`. |
 | Use Offset | `useOffset` | off | Adds the recorded pointer offset to mouse actions. Applies to User32 capture. |
+| Target | `target` | `Hover` | UIA cards only. The element the recorder frames and offers assertions and waits for: under the pointer (`Hover`), with keyboard focus (`Focused`), or whichever changed last (`Both`). |
+| Show a Frame Around the Target | `frame.enabled` | on | UIA cards only. Draws a click-through frame around the target while recording. |
+| Offer Assertions | `assertions.enabled` | on | UIA cards only. Shows a **+ Assert** part on the chip above the target, which opens the builder for an assertion. |
+| Wait Before the Chip | `assertions.waitMilliseconds` | `1500` | UIA cards only. Milliseconds the pointer rests on an element before the chip appears. Empty removes the key, so the recorder's `assertions.json` decides. |
+| Offer Waits | `waits.enabled` | on | UIA cards only. Shows a **+ Wait** part on the chip, which opens the builder for a `WaitFlow` step that holds replay until its condition is met. |
+| Default Wait Timeout | `waits.timeoutMilliseconds` | `10000` | UIA cards only. Milliseconds the wait builder suggests; each wait can change it. No upper limit. Empty removes the key, so the recorder's `assertions.json` decides. |
 | Driver, Driver Service URL or Path, Capabilities | `driverParameters.*` | UIA driver | The same fields as [Default Browser](#default-browser). The first machine starts at `http://localhost:5555/wd/hub`. |
 | Pause Like a Human Between Actions | `thinkTimeSettings.enabled` | on for the first machine | Off replays as fast as possible. |
 | Shortest Pause | `thinkTimeSettings.minThinkTime` | `2000` | Milliseconds. Shorter pauses are raised to it. |
@@ -215,12 +221,12 @@ Each harness card holds these fields, under `settings.autonomousSettings.harness
 | Label | Manifest key | Default | Notes |
 | --- | --- | --- | --- |
 | Name | `name` | `harness-N` | Required. Up to 80 characters. Shown in the run form. |
-| Tool | `type` | `claude` | `claude` (Claude Code), `codex` (Codex) or `opencode` (OpenCode). |
+| Tool | `type` | `claude` | `claude` (Claude Code), `codex` (Codex), `hermes` (Hermes) or `opencode` (OpenCode). |
 | Launcher or Executable | `executable` | empty | Required. A `.cmd` or `.bat` partition launcher runs sandboxed. Any other path or command runs on this machine. Browse opens a file picker. |
 | Models | `models` | empty list | Offered in the run form. The first is the default. Empty uses the tool's own default. |
 | Reasoning Efforts | `efforts` | `low`, `medium`, `high`, `xhigh`, `max` | Trim the list to what the tool accepts. The first is the default. |
-| Required Tool Servers | `requiredToolServers` | empty list | MCP server names a run needs. A Claude Code run stops at once when one does not connect. |
 | Extra Arguments | `arguments` | empty list | Advanced. Placed before the run's own arguments. |
+| Environment Variables | `environment` | empty | Name and text value pairs set for the harness process only, on this machine or on the Hub, for example a model provider key or `HERMES_HOME`. Never logged. |
 
 ---
 
