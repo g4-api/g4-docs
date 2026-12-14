@@ -3,6 +3,76 @@
 All notable changes to G4 Plugins are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026.12.14.186
+
+### Added
+
+- `StopAutomation` action in `G4.Plugins.Common`. It stops the whole automation the rule belongs to: the run the rule
+  is in, every other run that shares its automation id, and every data row of the same invocation. Stopped runs start
+  no more stages, jobs or rules, close the driver sessions they opened, and are not reported as failed. It takes no
+  argument and is the same stop as the Stop request of a client.
+- `interrupt: true` under `context.integration.sequentialWorkflow` in the `StopFlow`, `StopAutomation` and
+  `CloseBrowser` manifests. The workflow designer reads it and draws no line out of these steps. The value changes
+  the drawing only.
+
+### Changed
+
+- The plugins use the engine packages 2026.12.14.115, which add the stop of a whole automation that `StopAutomation`
+  asks for.
+- `StopFlow` and `CloseBrowser` behave as before.
+
+## 2026.12.03.185
+
+### Changed
+
+- The plugins use the engine packages 2026.12.3.114, which carry `G4.WebDriver` 2026.12.2.23 with the SAP WebDriver
+  client fixes. The tests use `G4.Api` 2026.12.2.81.
+
+## 2026.12.02.184
+
+### Changed
+
+- `SendUdpMessageTests` follows the C# layout rules: long argument lists are wrapped one argument per line, caught
+  exceptions are named `e`, and the private helper `ReadFirstRequest` is renamed `PeekRequest`, since it reads the
+  first request without removing it. Test behavior is unchanged.
+
+## 2026.12.02.183
+
+### Changed
+
+- The test `SendUdpMessageListenerReplyOnlyTest` runs only locally (`LocalOnly`). Its 1,000 ms receive window was too
+  short on the hosted runner and failed the 2026.12.02.182 release once.
+
+## 2026.12.02.182
+
+### Fixed
+
+- `InvokeSapMethod` and `SetSapProperty` work on the SAP driver. Both failed every rule with "requires a SAP driver
+  (SapDriver) element", because the engine finds elements through the base WebDriver contract, which returns a plain
+  element. The plugins now address that element through its SAP commands. Found in a live run on the SAP GUI simulator.
+
+## 2026.12.01.181
+
+### Added
+
+- Three SAP action plugins, for the `SapNative` platform, replay what the G4 SAP recorder records. They run on the SAP
+  driver only and report an exception on any other driver.
+  - `SendSapVirtualKey` sends a SAP virtual key, such as `0` for Enter, to the window `onElement` resolves, or to the
+    current window: `{{$ --Key:0}}`.
+  - `InvokeSapMethod` calls a SAP GUI Scripting method on a control: `{{$ --Method:setCurrentCell --Arguments:[1,"MATNR"]}}`.
+  - `SetSapProperty` sets a SAP GUI Scripting property on a control: `{{$ --Name:selectedRows --Value:"0"}}`.
+- `Arguments` and `Value` are JSON, so text, numbers and Booleans keep their type. With the `Base64` switch they are
+  the Base64 form of the same JSON.
+- The documentation pages of the three SAP plugins are in `docs/Actions`, and `docs/Home.md` lists them.
+
+### Changed
+
+- Every manifest that carries `context.integration.sequentialWorkflow` now also carries `context.integration.mcp.title`,
+  the name the plugin shows as a tool. The 58 manifests that lacked it take the title from their workflow label, or
+  from their key when they have no label.
+- The three SAP manifests were rewritten section by section: more examples (toolbar button, tree node, popup, scroll
+  position), the driver route in `protocol`, and the limits of the SAP driver in their descriptions.
+
 ## 2026.11.27.180
 
 ### Fixed
