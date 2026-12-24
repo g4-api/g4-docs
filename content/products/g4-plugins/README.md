@@ -123,7 +123,7 @@ the executables:
 
 | Application | Run setting | Used by |
 | --- | --- | --- |
-| `test/Apps/UiaClickLab` (Windows Forms) | `Uia.ClickApplication` | `User32ClickLiveTests` |
+| `test/Apps/UiaClickLab` (Windows Forms) | `Uia.ClickApplication` | `User32ClickLiveTests`, `RegisterParameterUiaLiveTests` |
 | `test/Apps/UiaDragDropLab` (WPF) | `Uia.DragAndDropApplication` | The live `InvokeUser32DragAndDrop` tests |
 
 ```powershell
@@ -136,6 +136,9 @@ dotnet build ./test/Apps/UiaDragDropLab/UiaDragDropLab.csproj
 <Parameter name="Uia.ClickApplication" value="<repository>\test\Apps\UiaClickLab\bin\Debug\net10.0-windows\UiaClickLab.exe" />
 <Parameter name="Uia.DragAndDropApplication" value="<repository>\test\Apps\UiaDragDropLab\bin\Debug\net10.0-windows\UiaDragDropLab.exe" />
 ```
+
+`RegisterParameterUiaLiveTests` runs each case on both XPath engines of the UIA driver server, `Legacy` and `Xpath3`.
+It needs UIA driver server 2026.12.24.49 or later, the first version that reads the `xpathEngine` option.
 
 Each application writes what it received to a log next to its executable (`clicks.log`, `events.log`), which shows
 whether an input reached the window when a live test fails.
