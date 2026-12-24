@@ -3,6 +3,14 @@
 All notable changes to G4 Plugins are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026.12.24.187
+
+### Added
+
+- Live tests that run `RegisterParameter` on both XPath engines of the UIA driver server, `Legacy` and `Xpath3`. On
+  each engine the plugin keeps the typed text when the text finds no element, and reads its value from the element a
+  locator finds. The plugins need no change for the `Xpath3` engine.
+
 ## 2026.12.14.186
 
 ### Added

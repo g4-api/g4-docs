@@ -18,7 +18,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-vscode-extension",
-      "commit": "c681e94540537980e9381a87df8074cfafa4b4c5",
+      "commit": "81cc961a13b65cff761a689917f78cec8e6d22f5",
       "documents": [
         "README.md",
         "resources.docs/autonomous-run/01-what-an-autonomous-run-is.md",
@@ -202,7 +202,7 @@
         "resources.docs/configure-manifest/04-tune-workflow-behavior.md": "d8971f9658a73b61b46f34f7484c197414353718fa19e9ac5cc1b68377b913e6",
         "resources.docs/configure-manifest/05-see-whats-happening.md": "ff3bf15cd813118290039170876e4b089a316d536422fd4e7d87a5b1301cc4b4",
         "resources.docs/configure-manifest/06-control-your-output.md": "41644068aaf64602b372b8882bdbd69007750bf4357249319bd0679a2d4ea7f4",
-        "resources.docs/configure-manifest/07-set-up-recording.md": "a93f53014c76f5811e622d4604adb58fa1f4824dbd26f46f0c33ef8ae8de2c15",
+        "resources.docs/configure-manifest/07-set-up-recording.md": "e4e80eedfe9300d0db2130c7e29550292b08354348d4ef0767e205868211679a",
         "resources.docs/configure-manifest/08-extend-g4.md": "fceb8a2669c64d3fc1cb7476d2671c8020dcf21a38115a0c66409f01aec6eba9",
         "resources.docs/configure-manifest/09-ready-made-recipes.md": "1f791c6a9171fff3671359ea584067e9434698d093e733db8adb1bea6ffd48d0",
         "resources.docs/configure-manifest/10-filter-the-designer-toolbox.md": "b5295cab0a77207f0ffc271a09dafbd87d5edeb9043b435fc5a31b62d9bc4dfa",
@@ -324,7 +324,7 @@
         "resources.docs/quick-start/images/09-sandbox-setting.png": "0a0828b812a11307d26b2d27f5b35c0dcf71412eed38c1648568e4fa522ce583",
         "resources.docs/quick-start/troubleshooting.md": "e09304ed8940715b820c1fad6ed6ea9af71fc579eb53e8dcec4b33e40315e460",
         "resources.docs/recipes.md": "c932d0f67227bd76777145816927816ba5d7059111345d2ba30fc7271189060e",
-        "resources.docs/record-an-app/01-pick-a-recorder-and-a-capture-mode.md": "abdc2d7b0b01384036231b5fdb83be32d4085a469300b3aca9a811a8aa3d6b7b",
+        "resources.docs/record-an-app/01-pick-a-recorder-and-a-capture-mode.md": "3f836aac90182b363edf4bc9b0a9c19ed75368eab24f688aec000c2f06fcf9ed",
         "resources.docs/record-an-app/02-start-suspend-resume-and-stop.md": "9b7f13c7a3526ca758f3a6c1876db55f806b62d2c7b29eafd306d03583c0b59e",
         "resources.docs/record-an-app/03-scripts-before-and-after.md": "5df7ba3e0340d26920ba298a860a07d7f0629a42d0a087617ef238431f741fc0",
         "resources.docs/record-an-app/04-why-vs-code-never-appears.md": "2cb9d6876637d9560fcd04b24f54e3df10e8e07c528210f1f08002db76b758ca",
@@ -334,7 +334,7 @@
         "resources.docs/record-an-app/08-record-an-android-app.md": "8899fdd8721be74ef77dc86a360cdc1df88cf37168e92c0a07f0432da010fd64",
         "resources.docs/record-an-app/README.md": "8402ff99599d1671e2e887cdaa9729260eed87e9715476c648ecc30808ed96fb",
         "resources.docs/record-an-app/troubleshooting.md": "3835e0a4e57a824452d14ed32eb9c30aa9654420f2c60ceba8c5c687e0876489",
-        "resources.docs/settings-editor-reference.md": "dee44bf4a8e2a0912e45b036d8f8f2d7fabc23c22e5d937a810eec4591ef71ca",
+        "resources.docs/settings-editor-reference.md": "92040a574788fb7b43bbd725b78ab6c25f9e53551b14e6b9fb738b6e0de1867d",
         "resources.docs/troubleshooting.md": "eb06ecc2e9ce27d89c1e23178e6234545f7c7afc78a939414d60fe235033ac02",
         "resources.docs/work-in-the-workflow-editor/01-open-a-bot-three-ways.md": "c03c0b7368956374bbd4f8b2f04614e912c7271d1eea9ad96bae2e8d90254d85",
         "resources.docs/work-in-the-workflow-editor/02-canvas-and-text-side-by-side.md": "b725ea997ec458f96a313155f9b9f7dbe2ef358f0ef21e1fd9f7318077664008",
@@ -363,7 +363,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-test-wright-vscode-extension",
-      "commit": "5a6bb6f37c706adf406c3e090ea76925db22280a",
+      "commit": "90c78424ac770f6fe1bcb8e663d676581741fd54",
       "documents": [
         "README.md",
         "resources.docs/allure-in-depth/01-how-results-become-allure.md",
@@ -391,6 +391,7 @@
         "resources.docs/diagnose-a-failing-run/troubleshooting.md",
         "resources.docs/files-and-settings-reference.md",
         "resources.docs/recipes.md",
+        "resources.docs/run-bots-from-a-script.md",
         "resources.docs/run-your-bots/01-get-set-up.md",
         "resources.docs/run-your-bots/02-tour-the-workbench.md",
         "resources.docs/run-your-bots/03-discover-your-bots.md",
@@ -467,11 +468,11 @@
         "resources.docs/run-your-bots/images/big-picture.png"
       ],
       "hashes": {
-        "README.md": "34bf60daaa12e9abc2d5cae257ee17a34c21cba1246bd7e1efce7e3cbf615b23",
+        "README.md": "9881c097ec5f497a4e114a721ef34bc60bec88304dc0228e7084524e39330244",
         "resources.docs/allure-in-depth/01-how-results-become-allure.md": "6a7197607503c552c600cff8958489b881242258c19b51047397fa9071e3a60e",
         "resources.docs/allure-in-depth/02-the-categories.md": "5531bf7d37c7e64982c25cb707c81ed94849ca1d29f6401042b9bf7c8fc254ad",
         "resources.docs/allure-in-depth/03-merged-and-legacy-folders.md": "0baca638123329dbcc44ee082c03e6543f55da5a4ac3c858026e2171a3bf838d",
-        "resources.docs/allure-in-depth/04-air-gapped-reports.md": "e82eb4cfe1c2d5c4024e552a4326defbab65dacfc01130ca33c415b8eaa03525",
+        "resources.docs/allure-in-depth/04-air-gapped-reports.md": "feea624046d7cce7184fec95d906ceb5aa59869249bbb5a18c7d8f657a00cd3f",
         "resources.docs/allure-in-depth/05-when-the-allure-command-fails.md": "9666920aa6a1ef654cb67d45f37de3a47f804f1c1e48239b06cd79a1b04b23a8",
         "resources.docs/allure-in-depth/06-share-a-report-offline.md": "444ad57e1d4110c84f0eaca99f1b5ed4d705636a5dc3d6a284db8b5a26a87156",
         "resources.docs/allure-in-depth/README.md": "498491b5fa7bb2ff943fc17573d620e1e4a380d0c7ff02eff061e43ee609e40c",
@@ -491,8 +492,9 @@
         "resources.docs/diagnose-a-failing-run/05-read-run-json-from-a-script.md": "91e15a39fdeb7b81216adc1a87b89dcfb7b88ab37b5a8af9155e175ebd64c81d",
         "resources.docs/diagnose-a-failing-run/README.md": "b52bac8b8c6ec663b26df8f82c512a92cb89ddd58e7e9d050fd0ab97cc10523a",
         "resources.docs/diagnose-a-failing-run/troubleshooting.md": "faca747a22cc9befbb33911e8ce80967a4ae0fe19f3226cef412bcbcd95be2fb",
-        "resources.docs/files-and-settings-reference.md": "22153460534dc207f605c34b2672243d90848ea07dacdc901947885d03a327c3",
+        "resources.docs/files-and-settings-reference.md": "fbc09c15f11f239ed46b0f6c27f4f61da3659673874e938ada67dc2531759846",
         "resources.docs/recipes.md": "49b1645dc60e124d81a6a65f2c5a946ade5a49c1b7060f1a3f5c102368e8267b",
+        "resources.docs/run-bots-from-a-script.md": "72dec6d6164d83874914bc2fb1fcec05c2cf525f7aa45afbda9521a85aa49a1a",
         "resources.docs/run-your-bots/01-get-set-up.md": "ea10da5165b04db4dc9285747f51bc3f33cd032f17c18b2227fb85842b43ef16",
         "resources.docs/run-your-bots/02-tour-the-workbench.md": "8ade500288338ef33f77f3c5c710a619959f15b78b329dac95b69d7c1db44657",
         "resources.docs/run-your-bots/03-discover-your-bots.md": "7571554eb7de4cce02a145bed0cc884879b80839c832db671d936c733eb12c74",
@@ -563,8 +565,8 @@
         "resources.docs/run-your-bots/images/11-make-your-bots-better-tests/replace-expected-value.png": "f97117941712e45effe4dac07731e15de15ff723351c0bd8d57a0a5a38778159",
         "resources.docs/run-your-bots/images/big-picture.png": "d20784584b65256b2cc3397b468aea9c69f7392bf0eb44b853ac1c77d38d7c5e",
         "resources.docs/run-your-bots/troubleshooting.md": "a9595e9f37ffbc598f0faef9a60906fedaa10b8967a4ac271461c079ec3446ed",
-        "resources.docs/test-wright-learning.md": "e9810b29c78debcdc59f4b541bcf2a9cf7b10c474e9b2c8525a0553554558495",
-        "resources.docs/troubleshooting.md": "25e7b44b5a2a25aba34db5b525e39d46cde31913242d88a4307114efa0c4c27c"
+        "resources.docs/test-wright-learning.md": "c5c1540d4f48a5094d52442001667713121eed6590dd5e1da1e1be33ff491282",
+        "resources.docs/troubleshooting.md": "51cd779b17e35fae39eaefeae2203556f923cfd9fa2bd7a767f424f89e4380db"
       }
     },
     {
@@ -615,7 +617,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-services",
-      "commit": "9ebc58e0c840b365eb47bb9ae960a2474436086f",
+      "commit": "882189e72de0cd7a2251566d3c776051d102da5a",
       "documents": [
         "README.md",
         "docs/CHANGELOG.md",
@@ -662,7 +664,7 @@
       "assets": [],
       "hashes": {
         "README.md": "2f940427b9d8c341ca0884de26f6b3bb8764b954429ddc1028befaca8281c3b8",
-        "docs/CHANGELOG.md": "b265e8857ad1eba83dd61f156df05669f3634b18924adf303a0c5570f5c52795",
+        "docs/CHANGELOG.md": "9cef5885a3ee7340d406a80c8dcace3d4d02d739f878b2aa35969a519f37381f",
         "docs/README.md": "27a26119d3548cf0dc9db078ec78c0a0c735ea03c146bc9f90fd69516fa1c110",
         "docs/configuration.md": "01ab0eaa151cbf8a0185ae83a95ae874126dc584f417bdb91772c730c683c98f",
         "docs/install-and-run/01-pick-a-mode.md": "6670335422c9b16df90604dfee2e023d6aec5d155fea8f6c7363b3db3963539e",
@@ -721,7 +723,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-plugins",
-      "commit": "26fe797eb8927e7f992402a014e943ab23523c55",
+      "commit": "a89a46747303b39e42b82425586d2bda3e262c45",
       "documents": [
         "README.md",
         "docs/Actions/AddFile.md",
@@ -933,7 +935,7 @@
       ],
       "assets": [],
       "hashes": {
-        "README.md": "0d36dd5f15e3c46838378a6245be8c9e42f1ad6a4c8dfb64845f0e22f5870f58",
+        "README.md": "e3df311f478593c18cc308031886bdeb5585b55ee21661f1088c4bc9905f35d4",
         "docs/Actions/AddFile.md": "b595398217731c13e64213c3e238badad06cd9e5a4a8b3e21eb6e107738e64f8",
         "docs/Actions/Assert.md": "2af47adedffb2b9549ff020856c2ec9963128988cf371efd3e6094bff4d59e90",
         "docs/Actions/ClearElementContent.md": "4a4ba0f19f2d91924f58255119c8e198054d157037838313d93f1718e221508a",
@@ -1072,7 +1074,7 @@
         "docs/Assertions/PathNotExists.md": "7996ea40c9d33fd6b6e0ccb428ba3c75a6306a434df0d0727d1dab4883adb1dc",
         "docs/Assertions/Text.md": "881cce2c2a71bd8cbb2d62a5ae04d4132ed0ca8c1eec6fcc0b8245cadbdbfc70",
         "docs/Assertions/WindowCount.md": "3af60fb3e496173bdfd98f19073962946550ccaf9bf3352ee3b2cccf43395a40",
-        "docs/CHANGELOG.md": "7d9a6c8132fd536259fb45bec8c8cc0b3e80bcb3619f4a65614741c27c77f357",
+        "docs/CHANGELOG.md": "3d9db9c3a985e52388a01d9359de34fc9e8f12602cfa24cf9b5396b9521cee2b",
         "docs/Contents/HtmlContent.md": "aee51d00eee61e793d91d565806634520e61c4d8ab323480453b6c492e929c56",
         "docs/Contents/StaticContent.md": "4f9f73ce6cb64dc570d75adae49d51d7f6f5be281774b6a32bb84d64372dca6e",
         "docs/Contents/ValueContent.md": "9d7fccbbd79a5a31855209fb7037498cafc40791ed81fa9100164050678ab4ec",
@@ -1160,7 +1162,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-recorders",
-      "commit": "f55aecfebdade78d8b9eab5eb5defede91728495",
+      "commit": "e5a701638400f547c740292088a0c91c7e965ef8",
       "documents": [
         "README.md",
         "docs/CHANGELOG.md",
@@ -1189,20 +1191,20 @@
       ],
       "assets": [],
       "hashes": {
-        "README.md": "d648f5eaa3dc457e79b2a1ca29554048828e372dd370a25e30ab0a4a7512e0c9",
-        "docs/CHANGELOG.md": "53ada4db6c16886e343722ee0137f6c8b858c51a84dba19f86717464f9b701ec",
-        "docs/README.md": "27c67c293f16da888828c9db0e4035b190ef6a1099008075cf49da9c589b96a5",
+        "README.md": "8c422c606a2e67748e5fe0979ef955fe3489f50f8ab35c481c1469b94b530b6e",
+        "docs/CHANGELOG.md": "33ab244895b36759cdb8b12d41636583ed65a9c5f2a36c62c340b51719323717",
+        "docs/README.md": "e3a2bad5cc9c83acdeaa4e6d3b3e98a9bc71c7a5749b0cff1882e532d046392f",
         "docs/events/android-events.md": "100f98fafcdbf8ff80c7b087c8ec79848484cf710651822978a9bfdf8394d93c",
-        "docs/events/assertions.md": "55b9f40d704a73bd604593338cdf79b2f5d6f420c6934a473a97198a5db6084d",
-        "docs/events/build-a-flow.md": "f5ec06b8a6c5d69b4e7d1f660f2b332c7edb22e863b51c04493037a4da1b3069",
-        "docs/events/chromium-events.md": "b26f3b1db22fbd03ce9a4bf0e73ba1fb52cfdf2d5938ddc426f23a8a94c54254",
+        "docs/events/assertions.md": "5b12104158f4388414615423e481a8f0d690a37875e7053af5151dc1e4a0bdbd",
+        "docs/events/build-a-flow.md": "887607bc36a62685cceeed564c50131b35f71f9ef64ba1e8d09738623ff7778b",
+        "docs/events/chromium-events.md": "5a51a4252e06a25b8261498486db2cb3dd4a6cbe4de02ef92a1c7a071de0125b",
         "docs/events/client-vs-hub.md": "52655f3ef8f9eb80f0b530161ef89acca76a488949a6b046e19cebb0d956b8c0",
-        "docs/events/contract.md": "ad0c9052a40c483b230b2828e4eefe33f0902e47fb572b97b643f0757439f698",
+        "docs/events/contract.md": "19523d4d4c87ee5600450193480f4b9c3f99b57c606ee19cd2fa6e1718248ea8",
         "docs/events/peek-and-observe.md": "d9d42585ed576f353ddf397f0d0bd7b86ff7f4757ce76472cbf87d951eaf5ff8",
         "docs/events/sap-message.md": "f5ae0b0c7d4d72d3efe1ec7c5dc8ce9ec5c6ea09b62358a534057ead78dc0aab",
         "docs/install-and-operate/01-release-assets-and-runtime.md": "512543b39fd28c3e195358a657b3e5083c091c27e81b48a384c95014ca31d004",
-        "docs/install-and-operate/02-uia-recorder.md": "d82915e58f4371193c4596df85c53efe85876ceca45355f9da06f29f1cb8f9ed",
-        "docs/install-and-operate/03-chromium-recorder.md": "a04869fa2eb18657f03a0ad99a57852104909615427f09400ff185169610f43a",
+        "docs/install-and-operate/02-uia-recorder.md": "b217618ca87a4b4b933b3d93d32b3a34f8a2b4b9680c1956dad92bc24cdf1dac",
+        "docs/install-and-operate/03-chromium-recorder.md": "3955015ddfe9df6fd8536a539f2a959e05322d4b58d35f4a3095b835fb3b4ec9",
         "docs/install-and-operate/04-sap-recorder.md": "abe976f1539d8307def545a725fbf1aaf1c7832bce0ba12eb6474c323ae3c6ff",
         "docs/install-and-operate/05-android-recorder.md": "bae56655681675cea3ba07b251e2ecb9fd5760bfa37d3d216c1ae4e83bf7cb26",
         "docs/install-and-operate/06-ports-origins-and-logs.md": "045d2a08f2de48ad6d51fe34b1bc3f55cef804bff7dcdedd54dbdca7cfa473a6",
@@ -1210,9 +1212,9 @@
         "docs/install-and-operate/README.md": "bf8fcd8f61912c0cfafe3c4a33282b0035293bece73eb1fe2f86f7a7b2ac349e",
         "docs/install-and-operate/troubleshooting.md": "7c46f901390fea3b46b2fcc7302df7bb3f318e7cda6e64ac64497c293edbd1b2",
         "docs/recipes.md": "ff945259a37c2edbdf1c0a953c2cc0e9dcda1cb3b5eda73a6a40290e5e4922e7",
-        "docs/recorder-contract.md": "96f04af744e1fde5f439a205bf88efcb263fd18fb85f1e16fe2142418da8c5e7",
-        "docs/troubleshooting.md": "d60c1c8c70bf01a4246e1129d3275181d4f775d4037f1ae38cc7c6f0e0f96e07",
-        "src/G4.Recorders.Chromium.Extension/README.md": "c857e56f0470ac68077010784b5a0ab9f9186a6d77a58a195fe6e6eb7dec891d"
+        "docs/recorder-contract.md": "7749fe9d1e69bf4c07b0ba5c3df3f4a5a44849c96e08d84a3bbef259176c40a2",
+        "docs/troubleshooting.md": "52bed37b7b2b3bf8cb080fa88a9fbad726da47473456a619880d63b27c93de93",
+        "src/G4.Recorders.Chromium.Extension/README.md": "6a7b869e4289f272f88080331656c771b87481bfdc06aade98e3508337040e8f"
       }
     },
     {
@@ -1232,7 +1234,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/uia-driver-server",
-      "commit": "36da07754377c497b342b38098906c213af79cab",
+      "commit": "de1d729fdb74d9cc82e995823650989bf504abfa",
       "documents": [
         "README.md",
         "docs/CHANGELOG.md",
@@ -1248,17 +1250,17 @@
       ],
       "assets": [],
       "hashes": {
-        "README.md": "41d987ed80ca4714b03eb73614bb1ba1f05f4a288e5837be4726832634290045",
-        "docs/CHANGELOG.md": "6530491dac29ce0915da35e4f71f1eb05fa56c10c601c533a7c592c663417853",
+        "README.md": "431a2d47b4b0fb31f8690bda0a7aeb1d64313eb5a590722626ca9e82675028ff",
+        "docs/CHANGELOG.md": "b934e1def5931bb3664abca68e812fdb15c54291d750ad7fcb8893c72ffcf39b",
         "docs/endpoints.md": "d8f15bb829938102ecaea26ab297506bef4d50c82004d6c48b61a081314c244f",
         "docs/examples-csharp.md": "094cdd5c7d087b1db9a18ae852eb359a59df609127e47e005ddba3880947d4bd",
         "docs/examples-java.md": "4df0881cdf019561d76970accc61d65c023ead06ab23f21113e4d74c1356c62d",
         "docs/examples-python.md": "01dde6b20ba5060b4b8838d816a7050834bf80e2657dee9daf90c2df35379d2f",
         "docs/grid.md": "215dc76d6e52b03dab2cffc38e60ccdda45bd288ab05c7f84206f0ef57182f88",
-        "docs/locators.md": "563efc1d542bcc7744df30f3e707af4229c74e3214823050ae78b7983f3bf4b2",
+        "docs/locators.md": "4995194d0bbf0f99f044d6e9599fe8341b18fba49eb71cc4dcdadbdd60607e22",
         "docs/quick-start.md": "057e82524a664646ea551d913802c777ed1d5cb130e481e66c2680c22e127d1c",
-        "docs/troubleshooting.md": "be22376e31453df00825adec3fc33da01a375e284a35938f46ce36bc87afffd1",
-        "docs/uia-options.md": "54c30d27949ff5229cd905101fe52c723b402cd4f79f25f119115706bb34d2c6"
+        "docs/troubleshooting.md": "f22f2f24d8ccac91b3a638d8612089243f0a7956cc60ca4338242059a57d3af6",
+        "docs/uia-options.md": "2edbc3e176eb77ee5e27b748d597c626d5fcff217a46466892351bec07c3f335"
       }
     },
     {
@@ -1432,7 +1434,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-sandbox",
-      "commit": "71ca1be707155ab68324eb7f752e52ebb2cc5aa4",
+      "commit": "80cf40064748857477791c55eccc6c2ed63c647f",
       "documents": [
         "README.md",
         "docs/tutorial-cron-bot.md",
@@ -1440,7 +1442,7 @@
       ],
       "assets": [],
       "hashes": {
-        "README.md": "458e693e23c2242d1a349824431ed7e1579e696362736a77c58e39152a9d29cb",
+        "README.md": "1b00871f7b98918b00d0e781ef59efaa00fe5627f2aaf7287d049b48d0c8d062",
         "docs/tutorial-cron-bot.md": "fcdaa15be0d16c44f5aec6a3925a85b4451d9dc6a605dc18e5958d42f1c032f4",
         "docs/tutorial-static-bot.md": "1338f4040a9cf54780988321163fe020f239d1dfd3bf9d6b852efcd824a55eac"
       }

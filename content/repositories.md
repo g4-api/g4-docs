@@ -5,7 +5,7 @@ Browse every registered source. Imported pages retain their original repository 
 | Repository | Area | Documentation | Status |
 | --- | --- | --- | --- |
 | [G4 Studio](https://github.com/g4-api/g4-vscode-extension) | Studio | [92 pages](./products/g4-vscode-extension/README.md) | Import enabled |
-| [Test Wright for VS Code](https://github.com/g4-api/g4-test-wright-vscode-extension) | Testing | [42 pages](./products/g4-test-wright-vscode-extension/README.md) | Import enabled |
+| [Test Wright for VS Code](https://github.com/g4-api/g4-test-wright-vscode-extension) | Testing | [43 pages](./products/g4-test-wright-vscode-extension/README.md) | Import enabled |
 | [Test Wright desktop](https://github.com/g4-api/g4-test-wright) | Testing | [1 pages](./products/g4-test-wright/README.md) | Import enabled |
 | [G4 Hub](https://github.com/g4-api/g4-services) | Hub | [41 pages](./products/g4-services/README.md) | Import enabled |
 | [Plugin catalog](https://github.com/g4-api/g4-plugins) | Plugins | [207 pages](./products/g4-plugins/README.md) | Import enabled |
