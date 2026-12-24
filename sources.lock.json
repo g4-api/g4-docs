@@ -617,7 +617,7 @@
       ],
       "status": "Import enabled",
       "url": "https://github.com/g4-api/g4-services",
-      "commit": "882189e72de0cd7a2251566d3c776051d102da5a",
+      "commit": "95a1fddaabbb15fc26e684d3c19623aef23060b1",
       "documents": [
         "README.md",
         "docs/CHANGELOG.md",
@@ -664,7 +664,7 @@
       "assets": [],
       "hashes": {
         "README.md": "2f940427b9d8c341ca0884de26f6b3bb8764b954429ddc1028befaca8281c3b8",
-        "docs/CHANGELOG.md": "9cef5885a3ee7340d406a80c8dcace3d4d02d739f878b2aa35969a519f37381f",
+        "docs/CHANGELOG.md": "8c17d2e8e3e4c06c1b2249e6a2f03ca79442d389ed1488caaf2309f25e9e5799",
         "docs/README.md": "27a26119d3548cf0dc9db078ec78c0a0c735ea03c146bc9f90fd69516fa1c110",
         "docs/configuration.md": "01ab0eaa151cbf8a0185ae83a95ae874126dc584f417bdb91772c730c683c98f",
         "docs/install-and-run/01-pick-a-mode.md": "6670335422c9b16df90604dfee2e023d6aec5d155fea8f6c7363b3db3963539e",
@@ -685,7 +685,7 @@
         "docs/mcp/08-refresh-the-catalog.md": "547a637253cb4d341609b57b08fa1f548c7d20a4307763f37935520244b86ba9",
         "docs/mcp/README.md": "f6ee0dc4a9a6a46636dc007fbdc70a19238a3cb56d1d6b8efe177fafdb9cdafa",
         "docs/mcp/troubleshooting.md": "a16a451c1d2339cb95020dfd3ce26f67dd9b6dee88fc028a3e792ee83b18c29d",
-        "docs/recipes.md": "c72083d7e709119ab7738e1fd2b4ce6de09e9d39a20d4940ed8d3f2b27ed9c57",
+        "docs/recipes.md": "2a0f5180f2a5bd20a3e97d017e9541dccdedaa41af9d86c1b0f6ca33d778063e",
         "docs/recordings-api.md": "f9a8d134616f2efd73a04ccc8296a9af2f9d8917ea3d976757b33e5733176478",
         "docs/rest-api/README.md": "1e2a4d23b57a0f43c7883197a7c6ea08b77bcafde628d8bf122973550555a948",
         "docs/rest-api/automation-async.md": "93615145f509971f9c091fb4f2b5857987d4e594a683b855bcbf6158b8afb961",
