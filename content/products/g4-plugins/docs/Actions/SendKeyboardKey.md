@@ -312,6 +312,7 @@ When absent or zero, keys are sent back-to-back with no pause between them.
 Key specifies the name of a keyboard key to send to the target element.
 It can be repeated to build a multi-key sequence dispatched in the order the parameters appear.
 When Key is absent, the action uses the full argument string as a single key name.
+The key names of `SendUser32KeyboardKey`, such as `PgDn` or `Num 5`, are accepted too.
 
 ### Native Clear (NativeClear)
 

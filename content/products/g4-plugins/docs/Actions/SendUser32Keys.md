@@ -25,6 +25,7 @@ It is designed for automation scenarios that require character-by-character text
 
 - Does not support special keyboard keys such as `Tab`, `Escape`, or function keys. Use `SendUser32KeyboardKey` for those scenarios.
 - Does not support sticky mode or simultaneous key presses. Use `SendUser32KeyboardKey` with the `--Sticky` switch for keyboard shortcuts.
+- Does not type line breaks or characters that the keyboard layout does not have. Such a text fails the rule before anything is typed. Send `Enter` with `SendUser32KeyboardKey` for a line break.
 
 ### Usage in RPA
 
@@ -252,7 +253,7 @@ This property is only relevant when `OnElement` is also provided.
 | **Value Type**    | String            |
 
 Specifies the locator expression for the element that should receive the typed text.
-When provided, the plugin finds the element and calls `SetFocus` before sending characters.
+When provided, the plugin finds the element and focuses it before typing. The rule fails when the element is not found.
 When omitted, the plugin sends keystrokes to whichever element currently holds focus in the native application.
 Pair with the `Locator` property to select the appropriate element-finding strategy.
 
@@ -269,8 +270,8 @@ Pair with the `Locator` property to select the appropriate element-finding strat
 | **Value Type**    | Time\|Number      |
 
 Specifies the pause in milliseconds between typing each consecutive character.
-Accepts a time string (e.g., `00:00:00.500`) or a numeric value representing milliseconds.
-Default is `0`, meaning characters are sent back-to-back without any pause.
+Accepts a time string such as `00:00:01` or a number of milliseconds.
+The default is 100 milliseconds. A value of `0` types without a pause, and 60000 is the highest value.
 Use this parameter to simulate realistic human typing cadence or to ensure the target application processes each character before the next one arrives.
 
 ### Keys (Keys)
