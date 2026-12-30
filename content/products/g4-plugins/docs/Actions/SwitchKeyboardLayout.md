@@ -18,7 +18,7 @@ It is designed for automation workflows that require precise control over input 
 | OS-Level Layout Switch | Posts a layout change request to the User32 server, activating the specified locale as the active input method. |
 | BCP-47 Locale Support  | Accepts standard BCP-47 locale identifiers such as `en-US` and `he-IL` for precise language targeting.          |
 | Flexible Input         | Accepts the layout via the `KeyboardLayout` parameter or a raw `Argument` fallback, defaulting to `en-US`.      |
-| Safe Guard             | Returns an empty response without error when the WebDriver does not implement `IUser32Driver`.                  |
+| Safe Guard             | Fails with an error when the session has no UIA driver, so a flow does not type in the wrong layout.            |
 
 ### Usage in RPA
 

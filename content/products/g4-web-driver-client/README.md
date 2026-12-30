@@ -1,7 +1,7 @@
 # G4.WebDriver
 
 [![NuGet](https://img.shields.io/nuget/v/G4.WebDriver?logo=nuget&logoColor=959da5&label=NuGet&labelColor=24292f)](https://www.nuget.org/packages/G4.WebDriver)
-[![Build, Test & Release](https://github.com/g4-api/g4-web-driver-client/actions/workflows/release-pipline.yml/badge.svg)](https://github.com/g4-api/g4-web-driver-client/actions/workflows/release-pipline.yml)
+[![Build, Test & Release](https://github.com/g4-api/g4-web-driver-client/actions/workflows/release-pipeline.yml/badge.svg)](https://github.com/g4-api/g4-web-driver-client/actions/workflows/release-pipeline.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 A from-scratch .NET WebDriver protocol client library for remotely controlling web browsers, mobile devices, and desktop applications. Built as an alternative to Selenium's .NET bindings with zero external runtime dependencies.
@@ -21,6 +21,7 @@ G4.WebDriver communicates with browser/device driver processes (chromedriver, ms
 | `MacOsDriver` | `G4.WebDriver.Remote.MacOs` | macOS application automation via Appium |
 | `UiaDriver` | `G4.WebDriver.Remote.Uia` | Windows desktop UI automation |
 | `SapDriver` | `G4.WebDriver.Remote.Sap` | SAP GUI for Windows automation via SAP GUI Scripting |
+| `SwingDriver` | `G4.WebDriver.Remote.Swing` | Java Swing application automation |
 | `SimulatorDriver` | `G4.WebDriver.Simulator` | Browser-less mock driver for unit testing |
 | `RemoteWebDriver` | `G4.WebDriver` | Generic driver for any WebDriver-compatible endpoint |
 
@@ -64,6 +65,7 @@ dotnet add package G4.WebDriver.Remote.Ios
 dotnet add package G4.WebDriver.Remote.MacOs
 dotnet add package G4.WebDriver.Remote.Uia
 dotnet add package G4.WebDriver.Remote.Sap
+dotnet add package G4.WebDriver.Remote.Swing
 ```
 
 For unit testing without a real browser:
@@ -118,6 +120,7 @@ driver.Quit();
 | macOS | Appium Server | `G4.WebDriver.Remote.MacOs` |
 | Windows Desktop | UIA WebDriver | `G4.WebDriver.Remote.Uia` |
 | SAP GUI for Windows | SAP WebDriver (`Sap.DriverServer.exe`) | `G4.WebDriver.Remote.Sap` |
+| Java Swing | Swing WebDriver (`Swing.DriverServer`) | `G4.WebDriver.Remote.Swing` |
 | Any (Remote) | Any WebDriver endpoint | `G4.WebDriver` |
 | None (Mock) | N/A | `G4.WebDriver.Simulator` |
 
@@ -210,7 +213,8 @@ driver does not turn it on.
 
 `SapOptions` chooses the SAP GUI session. Set `SessionPath`, or `ConnectionIndex` and `SessionIndex`, to pick
 one directly. `SystemName`, `Client`, and `ConnectionDescription` narrow the candidates instead. With nothing
-set, the server attaches to the only open session.
+set, the server attaches to the only open session. `XpathEngine` selects the XPath engine of the session, `Legacy` or
+`Xpath3`. When it is null, the server uses its default.
 
 ```csharp
 using G4.WebDriver.Models;
@@ -235,6 +239,34 @@ var grid = (SapElement)driver.FindElement(By.Xpath("//GuiShell[@subType='GridVie
 grid.InvokeMethod("pressToolbarButton", "&MB_FILTER");
 
 // Read the SAP object model document of the session
+var document = driver.GetDocument();
+```
+
+## Java Swing Driver
+
+The `SwingDriver` drives Java Swing applications through the Swing WebDriver server (`Swing.DriverServer`) on
+Windows, Linux and macOS. A session starts an application, or attaches to one that is already running when `Attach` is set. The server ends the
+application with the session only when it started it.
+
+```csharp
+using G4.WebDriver.Models;
+using G4.WebDriver.Remote.Swing;
+
+// Start an application on the machine of the server
+var options = new SwingOptions
+{
+    App = @"C:\apps\orders.jar"
+};
+
+using var driver = new SwingDriver(new Uri("http://localhost:5557"), options);
+
+// Choose from the menu bar, and find a table cell by the texts of its row
+driver.InvokeMenu("File", "Open");
+var table = (SwingElement)driver.FindElement(By.Xpath("//JTable[@name='orders']"));
+var row = new Dictionary<string, string> { ["Order"] = "1003" };
+table.FindCell(row, column: "Paid").Click();
+
+// Read the control tree
 var document = driver.GetDocument();
 ```
 

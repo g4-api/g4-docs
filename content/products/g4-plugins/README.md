@@ -117,6 +117,7 @@ excludes them with `TestCategory!=LocalOnly`; run them on your workstation.
 | --- | --- |
 | Machine-scope cases of `CopyParameter`, `GetParameter` and `RegisterParameter` | An elevated (administrator) prompt, because they write Machine environment variables. |
 | Live UIA tests (`UiaDriver` category) | A running UIA driver server (2026.11.26.46 or later) and a Windows desktop. Set `Uia.DriverServer`, and the test application paths `Uia.ClickApplication` and `Uia.DragAndDropApplication`, in the run settings. Without them the tests report Inconclusive. |
+| Live SAP tests (`SapDriver` category) | A running [SAP driver server](https://github.com/g4-api/sap-driver-server), its SAP GUI simulator and a Windows desktop without an open SAP GUI. Set `Sap.DriverServer` and `Sap.Simulator` in the run settings. Without them the tests report Inconclusive. |
 
 The live UIA tests drive two small test applications in `test/Apps`. Build them once and point the run settings at
 the executables:
@@ -140,7 +141,17 @@ dotnet build ./test/Apps/UiaDragDropLab/UiaDragDropLab.csproj
 `RegisterParameterUiaLiveTests` runs each case on both XPath engines of the UIA driver server, `Legacy` and `Xpath3`.
 It needs UIA driver server 2026.12.24.49 or later, the first version that reads the `xpathEngine` option.
 
-Each application writes what it received to a log next to its executable (`clicks.log`, `events.log`), which shows
+`RegisterParameterSapLiveTests` reads a value from a SAP element on both XPath engines of the SAP driver server. On
+`Xpath3` it also shows that text that is not valid XPath is kept as it is. The tests start and close the simulator
+themselves. They need the first SAP driver server version that reads the `xpathEngine` option. Build the simulator from
+the SAP driver server repository with `scripts\publish.ps1`.
+
+```xml
+<Parameter name="Sap.DriverServer" value="http://localhost:5556" />
+<Parameter name="Sap.Simulator" value="<sap-driver-server>\artifacts\sap-gui-simulator\Sap.DriverServer.Simulator.exe" />
+```
+
+Each UIA test application writes what it received to a log next to its executable (`clicks.log`, `events.log`), which shows
 whether an input reached the window when a live test fails.
 
 ```powershell

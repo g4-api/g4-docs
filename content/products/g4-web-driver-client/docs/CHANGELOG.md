@@ -4,6 +4,44 @@ All notable changes to the G4.WebDriver packages are listed here. The format fol
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match the GitHub release tags and the NuGet
 package versions.
 
+## 2026.12.30.4
+
+### Added
+
+- `IUser32Driver.SendKeyboardInput` sends keys or text in one typed request, `User32KeyboardInputRequest`, with the
+  keyboard layout, the delay and the sticky mode. `UiaDriver` splits input whose pauses take more than 20 seconds into
+  several requests, so it does not run into the command timeout. `SimulatorDriver` performs no action.
+
+### Changed
+
+- A class of your own that implements `IUser32Driver` needs the new method.
+
+### Fixed
+
+- `SendInputs` and `SendKeys` send the options that the UIA driver server needs. The server answered them with an error.
+
+## 2026.12.29.3
+
+### Fixed
+
+- `SwingWebDriverService` and the `SwingDriver` constructors with a folder start the Swing driver server on Linux and
+  macOS too. They looked for the Windows program name, `Swing.DriverServer.exe`, on every system.
+
+## 2026.12.29.2
+
+### Added
+
+- The Java Swing remote WebDriver (`G4.WebDriver.Remote.Swing`): `SwingDriver`, `SwingOptions` to start an application
+  or attach to one, and commands for table cells, tree nodes, list items, menus, internal frames, file choosers and
+  allow-listed methods and properties.
+
+## 2026.12.29.1
+
+### Added
+
+- `SapOptions.XpathEngine` selects the XPath engine of a SAP session, `Legacy` or `Xpath3`. It is sent as `xpathEngine`
+  in `sap:options`, and only when it is set. A SAP driver server without this option ignores it.
+
 ## 2026.12.02.23
 
 ### Changed

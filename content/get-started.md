@@ -15,6 +15,7 @@ Pick the path that matches your task. Each guide includes its own setup requirem
 | Call G4 from .NET | [G4 API client](./products/g4-api-client/README.md) |
 | Automate Windows applications | [UIA quick start](./products/uia-driver-server/docs/quick-start.md) |
 | Automate SAP GUI | [SAP driver](./products/sap-driver-server/README.md) |
+| Automate Java Swing applications | [Swing learning path](./products/swing-driver-server/docs/learning-path/README.md) |
 
 ## Find another project
 

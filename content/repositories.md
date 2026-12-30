@@ -4,15 +4,16 @@ Browse every registered source. Imported pages retain their original repository 
 
 | Repository | Area | Documentation | Status |
 | --- | --- | --- | --- |
-| [G4 Studio](https://github.com/g4-api/g4-vscode-extension) | Studio | [92 pages](./products/g4-vscode-extension/README.md) | Import enabled |
+| [G4 Studio](https://github.com/g4-api/g4-vscode-extension) | Studio | [93 pages](./products/g4-vscode-extension/README.md) | Import enabled |
 | [Test Wright for VS Code](https://github.com/g4-api/g4-test-wright-vscode-extension) | Testing | [43 pages](./products/g4-test-wright-vscode-extension/README.md) | Import enabled |
 | [Test Wright desktop](https://github.com/g4-api/g4-test-wright) | Testing | [1 pages](./products/g4-test-wright/README.md) | Import enabled |
 | [G4 Hub](https://github.com/g4-api/g4-services) | Hub | [41 pages](./products/g4-services/README.md) | Import enabled |
-| [Plugin catalog](https://github.com/g4-api/g4-plugins) | Plugins | [207 pages](./products/g4-plugins/README.md) | Import enabled |
-| [G4 Recorders](https://github.com/g4-api/g4-recorders) | Recorders | [24 pages](./products/g4-recorders/README.md) | Import enabled |
+| [Plugin catalog](https://github.com/g4-api/g4-plugins) | Plugins | [212 pages](./products/g4-plugins/README.md) | Import enabled |
+| [G4 Recorders](https://github.com/g4-api/g4-recorders) | Recorders | [26 pages](./products/g4-recorders/README.md) | Import enabled |
 | [UIA Driver Server](https://github.com/g4-api/uia-driver-server) | Drivers and SDKs | [11 pages](./products/uia-driver-server/README.md) | Import enabled |
-| [SAP Driver Server](https://github.com/g4-api/sap-driver-server) | Drivers and SDKs | [6 pages](./products/sap-driver-server/README.md) | Import enabled |
-| [G4 WebDriver client](https://github.com/g4-api/g4-web-driver-client) | Drivers and SDKs | [16 pages](./products/g4-web-driver-client/README.md) | Import enabled |
+| [SAP Driver Server](https://github.com/g4-api/sap-driver-server) | Drivers and SDKs | [7 pages](./products/sap-driver-server/README.md) | Import enabled |
+| [Swing Driver Server](https://github.com/g4-api/swing-driver-server) | Drivers and SDKs | [19 pages](./products/swing-driver-server/README.md) | Import enabled |
+| [G4 WebDriver client](https://github.com/g4-api/g4-web-driver-client) | Drivers and SDKs | [17 pages](./products/g4-web-driver-client/README.md) | Import enabled |
 | [G4 API client](https://github.com/g4-api/g4-api-client) | Drivers and SDKs | [3 pages](./products/g4-api-client/README.md) | Import enabled |
 | [G4 Abstraction](https://github.com/g4-api/g4-abstraction) | Drivers and SDKs | [4 pages](./products/g4-abstraction/README.md) | Import enabled |
 | [G4 Sandbox](https://github.com/g4-api/g4-sandbox) | Deploy and operate | [3 pages](./products/g4-sandbox/README.md) | Import enabled |
@@ -36,7 +37,6 @@ Browse every registered source. Imported pages retain their original repository 
 | [Sequential Workflow Editor](https://github.com/g4-api/sequential-workflow-editor) | Upstream components | [Source repository](https://github.com/g4-api/sequential-workflow-editor) | Upstream documentation linked |
 | [Sequential Workflow Designer](https://github.com/g4-api/sequential-workflow-designer) | Upstream components | [Source repository](https://github.com/g4-api/sequential-workflow-designer) | Upstream documentation linked |
 | [UIA Peek](https://github.com/g4-api/uia-peek) | Retired or incomplete | [Source repository](https://github.com/g4-api/uia-peek) | Retired |
-| [Swing Driver Server](https://github.com/g4-api/swing-driver-server) | Retired or incomplete | [Source repository](https://github.com/g4-api/swing-driver-server) | No documentation yet |
 | [G4 Engine](https://github.com/g4-api/g4-engine) | Additional local sources | [Source repository](https://github.com/g4-api/g4-engine) | Linked only; public import not enabled |
 | [G4 AI assets](https://github.com/g4-api/g4-ai-assets) | Additional local sources | [Source repository](https://github.com/g4-api/g4-ai-assets) | Linked only; public import not enabled |
 | [G4 Skills](https://github.com/g4-api/g4-skills) | Additional local sources | [Source repository](https://github.com/g4-api/g4-skills) | Linked only; public import not enabled |
