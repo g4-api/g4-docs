@@ -12,6 +12,7 @@ This page shows which NuGet package provides which driver class, and which G4 dr
 | `G4.WebDriver.Remote.Android` | `AndroidDriver` | `AndroidDriver` | An Appium server |
 | `G4.WebDriver.Remote.Uia` | `UiaDriver` | `UiaDriver` | The UIA driver server |
 | `G4.WebDriver.Remote.Sap` | `SapDriver` | `SapDriver` | The SAP driver server |
+| `G4.WebDriver.Remote.Swing` | `SwingDriver` | `SwingDriver` | The Swing driver server |
 | `G4.WebDriver.Simulator` | `SimulatorDriver` | `SimulatorDriver` and `NoDriver` | Nothing. It is a mock. |
 
 Source: the `[G4DriverPlugin]` attributes in `g4-abstraction/src/G4.Abstraction.WebDriver/Drivers/*Plugin.cs`, and the driver classes in `src/G4.WebDriver.Remote.*`.
@@ -37,6 +38,7 @@ Source: the `class` declarations in `src/G4.WebDriver.Remote.*`; `ChromeDriver`,
 | A browser from a G4 automation | Nothing from this repo | Set `driver` in `driverParameters`. `G4.Abstraction.WebDriver` brings in the packages it needs. |
 | A Windows desktop app | `G4.WebDriver.Remote.Uia` | Start the UIA driver server and create `UiaDriver`. |
 | SAP GUI | `G4.WebDriver.Remote.Sap` | Start the SAP driver server and create `SapDriver`. |
+| A Java Swing application | `G4.WebDriver.Remote.Swing` | Start the Swing driver server and create `SwingDriver`. |
 | An Android or iOS device | `G4.WebDriver.Remote.Android` or `Ios` | Start Appium and create the driver. |
 | A test without a real app | `G4.WebDriver.Simulator` | Create `SimulatorDriver`. |
 

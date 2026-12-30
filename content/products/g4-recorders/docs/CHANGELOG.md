@@ -2,6 +2,30 @@
 
 All notable user-visible changes to the G4 recorders are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026.12.30.3
+
+### Fixed
+
+- The recorders start on Windows when their output goes to a file or a pipe instead of a console window. They stopped
+  with `The handle is invalid` before.
+- Error answers of the UIA, Chromium, SAP and Android recorders are valid JSON. They ended with an extra nameless
+  object before, so a client could not read the reason.
+
+## 2026.12.30.2
+
+### Added
+
+- The Swing recorder (`G4.Recorders.Swing`, port 9959) records Java Swing applications on Windows, Linux and macOS. It
+  attaches to a running application or starts one, records all windows of that process, and names every step after the
+  G4 plugin that repeats it. See [Module 8](install-and-operate/08-swing-recorder.md) and
+  [Swing events](events/swing-events.md).
+
+## 2026.12.29.1
+
+### Changed
+
+- Path Finder uses the `G4.Xpath.Uia` package, the new name of `Uia.Xpath`. Locators return the same results.
+
 ## 2026.12.24.24
 
 ### Added

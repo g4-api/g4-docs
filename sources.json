@@ -139,6 +139,23 @@
       "status": "Import enabled"
     },
     {
+      "repository": "g4-api/swing-driver-server",
+      "slug": "swing-driver-server",
+      "title": "Swing Driver Server",
+      "area": "Drivers and SDKs",
+      "ref": "main",
+      "mode": "import",
+      "paths": [
+        "README.md",
+        "docs"
+      ],
+      "exclude": [
+        "docs/visual-test-plan.md",
+        "docs/visual-test-results.md"
+      ],
+      "status": "Import enabled"
+    },
+    {
       "repository": "g4-api/g4-web-driver-client",
       "slug": "g4-web-driver-client",
       "title": "G4 WebDriver client",
@@ -545,23 +562,6 @@
         "docs/visual-test-results.md"
       ],
       "status": "Retired"
-    },
-    {
-      "repository": "g4-api/swing-driver-server",
-      "slug": "swing-driver-server",
-      "title": "Swing Driver Server",
-      "area": "Retired or incomplete",
-      "ref": "main",
-      "mode": "link",
-      "paths": [
-        "README.md",
-        "docs"
-      ],
-      "exclude": [
-        "docs/visual-test-plan.md",
-        "docs/visual-test-results.md"
-      ],
-      "status": "No documentation yet"
     },
     {
       "repository": "g4-api/g4-engine",

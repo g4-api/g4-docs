@@ -18,9 +18,11 @@ It drives native or legacy applications that cannot be controlled through standa
 | Native Application Support | Sends hardware scan codes to the active native Windows application.            |
 | Multi-Key Sequences        | Repeats the `Key` parameter to press several keys in order.                    |
 | Sticky Mode                | Holds all keys down together and releases them in reverse order for shortcuts. |
-| Configurable Delay         | Sets the pause between keys; a value of 0 uses 100 milliseconds.               |
+| Configurable Delay         | Sets the pause between keys; the default is 100 milliseconds and 0 means none. |
 | Keyboard Layout Selection  | Switches between the `en-US` and `he-IL` layouts before sending keys.          |
 | Alternate Key Names        | Accepts common spellings such as `Delete`, `PageDown`, and `Space`.            |
+| Element Focus              | Focuses the element of `OnElement` before the first key is pressed.            |
+| Visible Failures           | Fails the rule when a key, an option, the element or the driver is not usable. |
 
 ### Usages in RPA
 
@@ -38,7 +40,7 @@ It drives native or legacy applications that cannot be controlled through standa
 
 ### Limitations
 
-An unknown key name is not reported as an error: without `Sticky` it sends nothing, and with `Sticky` it sends an invalid scan code.
+Keypad digits such as `Num 5` type a number only while Num Lock is on. The keypad names and the separate left and right modifiers need a UIA driver server that lists them in `GET /scancodes`.
 
 ## Examples
 
@@ -318,6 +320,33 @@ Carries the `{{$ --Key:Name}}` parameter expression or a single key name to send
 When no parameter expression is used, the raw Argument value is sent as one key name.
 Use the expression form to send several keys or to set `Sticky`, `Delay`, or `KeyboardLayout`.
 
+### Locator (Locator)
+
+| Attribute         | Value             |
+| ----------------- | ----------------- |
+| **Default Value** | Xpath             |
+| **Depends On**    | None              |
+| **Mandatory**     | No                |
+| **Multiple**      | No                |
+| **Value Type**    | String            |
+
+Sets the locator strategy that finds the element of `OnElement`.
+It is ignored when `OnElement` is empty.
+
+### On Element (OnElement)
+
+| Attribute         | Value             |
+| ----------------- | ----------------- |
+| **Default Value** | Null              |
+| **Depends On**    | None              |
+| **Mandatory**     | No                |
+| **Multiple**      | No                |
+| **Value Type**    | String            |
+
+Names the element that gets the focus before the first key is pressed.
+The rule fails when the element is not found.
+Without it, the keys go to the element that has the focus.
+
 ## Parameters
 
 ### Delay (Delay)
@@ -330,10 +359,10 @@ Use the expression form to send several keys or to set `Sticky`, `Delay`, or `Ke
 | **Multiple**      | No                |
 | **Value Type**    | Time\|Number      |
 
-Sets the pause between keys in milliseconds, given as a number or a time string such as `00:00:00.300`.
-A value of `0`, the default, uses the driver minimum of 100 milliseconds between keys.
+Sets the pause between keys in milliseconds, given as a number or a time string such as `00:00:01`.
+The default is 100 milliseconds. A value of `0` sends the keys without a pause, and 60000 is the highest value.
 With `Sticky`, the pause applies between key presses, and the keys are then released without a pause.
-Increase it when the target application needs more time to process each key.
+A negative value, a higher value or a value that is no time fails the rule before a key is pressed.
 
 ### Key (Key)
 
@@ -349,6 +378,7 @@ Names one key to press, such as `Enter`, `Ctrl`, or `F5`; repeat the parameter t
 When the parameter is omitted, the rule `Argument` value is used as a single key name.
 Common alternate spellings, such as `Delete`, `PageDown`, or `Space`, are accepted and converted before sending.
 Without `Sticky`, an uppercase letter is sent as Shift plus that letter, so use a lowercase letter for a plain key press.
+A name that is not in the list fails the rule before any key is pressed.
 
 #### Values
 
@@ -580,6 +610,11 @@ Hold it with `Sticky` for shortcuts such as `Alt+F4` or `Alt+Tab`.
 Represents the Backspace key.
 Use it to delete the character before the cursor.
 
+##### Cancel
+
+Represents the Cancel key.
+It is the key that Windows reports for `Ctrl+Pause`.
+
 ##### Caps Lock
 
 Represents the Caps Lock key.
@@ -590,6 +625,11 @@ Also accepted as `Caps Lock`.
 Represents the numeric keypad 5 (Center) key.
 It is sent as a keypad key, so its effect depends on the Num Lock state.
 
+##### Clear
+
+Represents the Clear key.
+Most keyboards send it with the keypad 5 key while Num Lock is off.
+
 ##### Ctrl
 
 Represents the left Control key.
@@ -598,7 +638,7 @@ Hold it with `Sticky` for shortcuts such as `Ctrl+C` or `Ctrl+S`.
 ##### Del
 
 Represents the Delete key.
-Also accepted as `Delete` or `Num Del`.
+Also accepted as `Delete`. The keypad key is `Num Del`.
 
 ##### Down
 
@@ -613,7 +653,7 @@ Use it to move the cursor to the end of a line or list.
 ##### Enter
 
 Represents the Enter key.
-Also accepted as `Num Enter`, which sends the main Enter key.
+Also accepted as `Return`. The keypad key is `Num Enter`.
 
 ##### Esc
 
@@ -670,6 +710,21 @@ Its effect depends on the shortcut the target application assigns to it.
 Represents the F10 function key.
 Its effect depends on the shortcut the target application assigns to it.
 
+##### F11
+
+Represents the F11 function key.
+Many applications use it to switch full-screen mode.
+
+##### F12
+
+Represents the F12 function key.
+Many applications use it for Save As or for developer tools.
+
+##### Help
+
+Represents the Help key.
+Most keyboards do not have it, and most applications use `F1` instead.
+
 ##### Home
 
 Represents the Home key.
@@ -679,6 +734,16 @@ Use it to move the cursor to the start of a line or list.
 
 Represents the Insert key.
 Also accepted as `Insert`.
+
+##### L Alt
+
+Represents the left Alt key.
+Also accepted as `LeftAlt` or `Left Alt`.
+
+##### L Ctrl
+
+Represents the left Control key.
+Also accepted as `LControl` or `Left Ctrl`.
 
 ##### Left
 
@@ -700,6 +765,91 @@ Hold it with `Sticky` for shortcuts such as `LWin+E` or `LWin+R`.
 Represents the Num Lock key.
 Also accepted as `NumLock` or `Num Lock`.
 
+##### Num
+
+Represents the Multiply (`*`) key of the numeric keypad.
+It types the multiplication sign in every Num Lock state.
+
+##### Num
+
+Represents the Add (`+`) key of the numeric keypad.
+It types the plus sign in every Num Lock state.
+
+##### Num
+
+Represents the Subtract (`-`) key of the numeric keypad.
+It types the minus sign in every Num Lock state.
+
+##### Num
+
+Represents the Divide (`/`) key of the numeric keypad.
+It types the division sign in every Num Lock state.
+
+##### Num0
+
+Represents the 0 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num1
+
+Represents the 1 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num2
+
+Represents the 2 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num3
+
+Represents the 3 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num4
+
+Represents the 4 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num5
+
+Represents the 5 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num6
+
+Represents the 6 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num7
+
+Represents the 7 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num8
+
+Represents the 8 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num9
+
+Represents the 9 key of the numeric keypad.
+It types the digit only while Num Lock is on.
+
+##### Num Del
+
+Represents the Delete and decimal point key of the numeric keypad.
+It types the decimal point while Num Lock is on, and deletes while it is off.
+
+##### Num Enter
+
+Represents the Enter key of the numeric keypad.
+Use it for applications that treat it differently from `Enter`.
+
+##### Pause
+
+Represents the Pause key.
+Use it for applications that react to Pause or Break.
+
 ##### Pg Dn
 
 Represents the Page Down key.
@@ -714,6 +864,16 @@ Also accepted as `PageUp` or `Page Up`.
 
 Represents the Print Screen key.
 Also accepted as `PrintScreen`, `Print Screen`, or `Prnt Scrn`.
+
+##### R Alt
+
+Represents the right Alt key, which is AltGr on many keyboards.
+Also accepted as `RightAlt` or `Right Alt`.
+
+##### R Ctrl
+
+Represents the right Control key.
+Also accepted as `RControl` or `Right Ctrl`.
 
 ##### Right
 
@@ -734,6 +894,11 @@ Hold it with `Sticky` to combine it with another key.
 
 Represents the Scroll Lock key.
 Also accepted as `ScrollLock` or `Scroll Lock`.
+
+##### Separator
+
+Represents the Separator key of the numeric keypad.
+Only a few keyboards have it.
 
 ##### Shift
 
@@ -794,7 +959,7 @@ It is used when the parameter is omitted.
 ##### He Il
 
 Selects the Hebrew Standard keyboard layout.
-Latin letter names are not mapped in this layout, so use the Hebrew letters or switch to `en-US` for them.
+Latin letters are not part of this layout, so use the Hebrew letters or switch to `en-US` for them.
 
 ## Scope
 

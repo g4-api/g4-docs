@@ -3,6 +3,53 @@
 All notable changes to G4 Plugins are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026.12.30.189
+
+These changes need the UIA driver server 2026.12.30.52 or later. An older server does not know the keypad
+names, such as `Num Enter`, and does not press them.
+
+### Added
+
+- `SendUser32KeyboardKey` focuses the element of `OnElement` before it presses the keys.
+- `SendUser32KeyboardKey` knows `F11`, `F12`, `Pause`, the left and right `Ctrl` and `Alt` keys, and every key of the
+  numeric keypad.
+- `SendKeyboardKey` accepts the key names of `SendUser32KeyboardKey`, such as `PgDn` and `Num 5`.
+
+### Changed
+
+- Every User32 action fails when the session has no UIA driver: the clicks, `MoveUser32Mouse`, `SetUser32Focus`,
+  `SendUser32KeyboardKey`, `SendUser32Keys` and `SwitchKeyboardLayout`. They used to do nothing and report success.
+- `SendUser32KeyboardKey` presses the keypad keys themselves. `Num Enter` and `Num 5` used to press the main keys. A
+  keypad digit types a number only while Num Lock is on.
+- A `Delay` of `0` means no pause. A rule without a `Delay` still pauses 100 milliseconds after each key.
+- An unknown key, a `Delay` outside 0 to 60000 milliseconds or an unsupported layout fails the rule before a key is
+  pressed.
+- `SendUser32Keys` fails for text with a line break. The line break used to be dropped.
+
+### Fixed
+
+- `SendUser32Keys` reports its errors. It used to hide all of them, so a flow went on as if the text was typed.
+- The keyboard actions stop waiting when the driver server does not answer, and report the server's own message.
+- `SendUser32Keys` accepts a time such as `00:00:01` as `Delay`, as documented.
+
+## 2026.12.29.188
+
+### Added
+
+- Five actions for Java Swing applications in `G4.Plugins.Ui`. All of them need a session of the `SwingDriver`.
+  - `InvokeSwingMethod` calls a method of a control, such as selecting all rows of a table.
+  - `SetSwingProperty` sets a property of a control, such as the value of a slider.
+  - `SelectSwingMenu` selects an item of a menu bar, a menu or a context menu by its texts in one step.
+  - `SetSwingCell` writes text into a table cell and finds the row by its position or by the texts of its columns.
+  - `SelectSwingFiles` selects files in a Swing file dialog and confirms it.
+- Live tests that run `RegisterParameter` on the SAP driver server. The plugin reads its value from a SAP element on
+  both XPath engines, `Legacy` and `Xpath3`. On `Xpath3` it keeps text that is not valid XPath. The plugins need no
+  change for the `Xpath3` engine.
+
+### Changed
+
+- The plugins use engine packages that include the `SwingDriver`.
+
 ## 2026.12.24.187
 
 ### Added
