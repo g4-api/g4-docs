@@ -329,6 +329,7 @@ For a desktop session, pass `new UiaOptions()` and find elements anywhere on the
 | `UiaOptions.Impersonation` | Domain, user name and password to start the process as another user |
 | `UiaDriver.SendKeys` | Sends text as user32 input, with an optional delay or repeat count |
 | `UiaDriver.SendInputs` | Sends scan codes as user32 input, with an optional repeat count |
+| `UiaDriver.SendKeyboardInput` | Sends keys or text in one call, with the keyboard layout, the delay and the sticky mode. See [Send native keyboard input](docs/packages-readme/G4.WebDriver.Remote.Uia.md#send-native-keyboard-input) |
 
 ## Mobile and Appium Drivers
 

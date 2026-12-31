@@ -3,6 +3,22 @@
 All notable changes to G4 Plugins are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026.12.31.190
+
+### Changed
+
+- The plugins use the engine packages 2026.12.31.4. Long keyboard input with short pauses is sent in parts, so the request
+  no longer times out.
+
+### Fixed
+
+- `SendUser32KeyboardKey` and `SendUser32Keys` name the element that they did not find. They used to report only that the
+  time ran out.
+- `SendUser32KeyboardKey` without a key reports that no key was given, not that the key is unsupported.
+- The pages of `SetUser32Focus`, `SendUser32KeyboardKey`, `SendUser32Keys` and `SendKeyboardKey` describe what the
+  actions do: a missing element fails the rule, `Num 5` is the keypad key, long text is sent in parts, and
+  `SendKeyboardKey` sends nothing for a key that the G4 WebDriver client does not have.
+
 ## 2026.12.30.189
 
 These changes need the UIA driver server 2026.12.30.52 or later. An older server does not know the keypad
@@ -13,7 +29,8 @@ names, such as `Num Enter`, and does not press them.
 - `SendUser32KeyboardKey` focuses the element of `OnElement` before it presses the keys.
 - `SendUser32KeyboardKey` knows `F11`, `F12`, `Pause`, the left and right `Ctrl` and `Alt` keys, and every key of the
   numeric keypad.
-- `SendKeyboardKey` accepts the key names of `SendUser32KeyboardKey`, such as `PgDn` and `Num 5`.
+- `SendKeyboardKey` accepts the key names of `SendUser32KeyboardKey`, such as `PgDn` and `Num 5`, for the keys that
+  the G4 WebDriver client has.
 
 ### Changed
 
@@ -23,7 +40,8 @@ names, such as `Num Enter`, and does not press them.
   keypad digit types a number only while Num Lock is on.
 - A `Delay` of `0` means no pause. A rule without a `Delay` still pauses 100 milliseconds after each key.
 - An unknown key, a `Delay` outside 0 to 60000 milliseconds or an unsupported layout fails the rule before a key is
-  pressed.
+  pressed. Input whose pauses take more than 20 seconds goes out in parts, and the parts before the failing one are
+  already typed.
 - `SendUser32Keys` fails for text with a line break. The line break used to be dropped.
 
 ### Fixed

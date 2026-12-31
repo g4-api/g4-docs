@@ -296,7 +296,7 @@ Use Clear for standard input elements that respond to the WebDriver clear comman
 | **Value Type**    | Time\|Number      |
 
 Delay sets the duration to pause after each individual key send within the sequence.
-It accepts a number of milliseconds (e.g., 500) or a TimeSpan string (e.g., 00:00:00.500) to emulate human typing pacing.
+It accepts a number of milliseconds (e.g., 500) or a TimeSpan string (e.g., 00:00:01) to emulate human typing pacing.
 When absent or zero, keys are sent back-to-back with no pause between them.
 
 ### Key (Key)
@@ -312,7 +312,8 @@ When absent or zero, keys are sent back-to-back with no pause between them.
 Key specifies the name of a keyboard key to send to the target element.
 It can be repeated to build a multi-key sequence dispatched in the order the parameters appear.
 When Key is absent, the action uses the full argument string as a single key name.
-The key names of `SendUser32KeyboardKey`, such as `PgDn` or `Num 5`, are accepted too.
+The key names of `SendUser32KeyboardKey`, such as `PgDn` or `Num 5`, are accepted too when the G4 WebDriver client has the key.
+The G4 WebDriver client has no `Center`, `CapsLock`, `Num`, `Num Enter`, `PrtSc`, `Scroll`, `RAlt`, `RCtrl`, `RShift` or `RWin`. These names and single characters send nothing and report no error.
 
 ### Native Clear (NativeClear)
 

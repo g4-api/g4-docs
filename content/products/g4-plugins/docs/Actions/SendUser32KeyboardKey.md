@@ -2,7 +2,7 @@
 
 [Table of Content](../Home.md)
 
-~22 min · Action Plugin · [Roei Sabag](https://www.linkedin.com/in/roei-sabag-247aa18/)
+~26 min · Action Plugin · [Roei Sabag](https://www.linkedin.com/in/roei-sabag-247aa18/)
 
 ## Description
 
@@ -40,7 +40,9 @@ It drives native or legacy applications that cannot be controlled through standa
 
 ### Limitations
 
-Keypad digits such as `Num 5` type a number only while Num Lock is on. The keypad names and the separate left and right modifiers need a UIA driver server that lists them in `GET /scancodes`.
+Keypad digits such as `Num 5` type a number only while Num Lock is on. The keypad names, `Cancel`, `Clear`, `Help`, `Pause` and the left and right `Ctrl` and `Alt` names need UIA driver server 2026.12.30.52 or later.
+
+Keys that take more than about 20 seconds to send are sent in several parts, unless `Sticky` is set. When a later part fails, the keys before it are already pressed.
 
 ## Examples
 
@@ -304,6 +306,63 @@ action_rule = {
 }
 ```
 
+### Example No.6
+
+### Press a key in one element
+
+Focus the edit field named `Search` and press `Enter` in it.
+Without `onElement`, the key goes to the element that has the focus.
+
+**CSharp:**
+
+```csharp
+var actionRule = new ActionRuleModel
+{
+    PluginName = "SendUser32KeyboardKey",
+    Argument = "Enter",
+    OnElement = "//Edit[@Name='Search']"
+};
+```
+
+**Java:**
+
+```java
+ActionRuleModel actionRule = new ActionRuleModel()
+    .setPluginName("SendUser32KeyboardKey")
+    .setArgument("Enter")
+    .setOnElement("//Edit[@Name='Search']");
+```
+
+**Javascript:**
+
+```js
+var actionRule = {
+    pluginName: "SendUser32KeyboardKey",
+    argument: "Enter",
+    onElement: "//Edit[@Name='Search']"
+};
+```
+
+**JSON:**
+
+```js
+{
+    "pluginName": "SendUser32KeyboardKey",
+    "argument": "Enter",
+    "onElement": "//Edit[@Name='Search']"
+}
+```
+
+**Python:**
+
+```python
+action_rule = {
+    "pluginName": "SendUser32KeyboardKey",
+    "argument": "Enter",
+    "onElement": "//Edit[@Name='Search']"
+}
+```
+
 ## Properties
 
 ### Argument (Argument)
@@ -353,7 +412,7 @@ Without it, the keys go to the element that has the focus.
 
 | Attribute         | Value             |
 | ----------------- | ----------------- |
-| **Default Value** | Null              |
+| **Default Value** | 100               |
 | **Depends On**    | None              |
 | **Mandatory**     | No                |
 | **Multiple**      | No                |
@@ -378,7 +437,7 @@ Names one key to press, such as `Enter`, `Ctrl`, or `F5`; repeat the parameter t
 When the parameter is omitted, the rule `Argument` value is used as a single key name.
 Common alternate spellings, such as `Delete`, `PageDown`, or `Space`, are accepted and converted before sending.
 Without `Sticky`, an uppercase letter is sent as Shift plus that letter, so use a lowercase letter for a plain key press.
-A name that is not in the list fails the rule before any key is pressed.
+An unknown key name fails the rule before any key is pressed. A character that the layout does not have fails it too.
 
 #### Values
 
@@ -423,52 +482,52 @@ It sends the same physical key in every supported layout.
 ##### 0
 
 Represents the `0` key on the main keyboard row.
-Also accepted as `Num 0`, which sends the same main-row key.
+The keypad key is `Num 0`.
 
 ##### 1
 
 Represents the `1` key on the main keyboard row.
-Also accepted as `Num 1`, which sends the same main-row key.
+The keypad key is `Num 1`.
 
 ##### 2
 
 Represents the `2` key on the main keyboard row.
-Also accepted as `Num 2`, which sends the same main-row key.
+The keypad key is `Num 2`.
 
 ##### 3
 
 Represents the `3` key on the main keyboard row.
-Also accepted as `Num 3`, which sends the same main-row key.
+The keypad key is `Num 3`.
 
 ##### 4
 
 Represents the `4` key on the main keyboard row.
-Also accepted as `Num 4`, which sends the same main-row key.
+The keypad key is `Num 4`.
 
 ##### 5
 
 Represents the `5` key on the main keyboard row.
-Also accepted as `Num 5`, which sends the same main-row key.
+The keypad key is `Num 5`.
 
 ##### 6
 
 Represents the `6` key on the main keyboard row.
-Also accepted as `Num 6`, which sends the same main-row key.
+The keypad key is `Num 6`.
 
 ##### 7
 
 Represents the `7` key on the main keyboard row.
-Also accepted as `Num 7`, which sends the same main-row key.
+The keypad key is `Num 7`.
 
 ##### 8
 
 Represents the `8` key on the main keyboard row.
-Also accepted as `Num 8`, which sends the same main-row key.
+The keypad key is `Num 8`.
 
 ##### 9
 
 Represents the `9` key on the main keyboard row.
-Also accepted as `Num 9`, which sends the same main-row key.
+The keypad key is `Num 9`.
 
 ##### A
 
@@ -618,6 +677,7 @@ It is the key that Windows reports for `Ctrl+Pause`.
 ##### Caps Lock
 
 Represents the Caps Lock key.
+Write its name as `CapsLock`.
 Also accepted as `Caps Lock`.
 
 ##### Center
@@ -738,11 +798,13 @@ Also accepted as `Insert`.
 ##### L Alt
 
 Represents the left Alt key.
+Write its name as `LAlt`.
 Also accepted as `LeftAlt` or `Left Alt`.
 
 ##### L Ctrl
 
 Represents the left Control key.
+Write its name as `LCtrl`.
 Also accepted as `LControl` or `Left Ctrl`.
 
 ##### Left
@@ -753,11 +815,13 @@ Use it to move the cursor or selection left.
 ##### L Shift
 
 Represents the Left Shift key.
+Write its name as `LShift`.
 Hold it with `Sticky` to combine it with another key.
 
 ##### L Win
 
 Represents the left Windows key.
+Write its name as `LWin`.
 Hold it with `Sticky` for shortcuts such as `LWin+E` or `LWin+R`.
 
 ##### Num
@@ -768,81 +832,97 @@ Also accepted as `NumLock` or `Num Lock`.
 ##### Num
 
 Represents the Multiply (`*`) key of the numeric keypad.
-It types the multiplication sign in every Num Lock state.
+Write its name as `Num *`.
+It types `*` in every Num Lock state.
 
 ##### Num
 
 Represents the Add (`+`) key of the numeric keypad.
+Write its name as `Num +`.
 It types the plus sign in every Num Lock state.
 
 ##### Num
 
 Represents the Subtract (`-`) key of the numeric keypad.
+Write its name as `Num -`.
 It types the minus sign in every Num Lock state.
 
 ##### Num
 
 Represents the Divide (`/`) key of the numeric keypad.
-It types the division sign in every Num Lock state.
+Write its name as `Num /`.
+It types `/` in every Num Lock state.
 
 ##### Num0
 
 Represents the 0 key of the numeric keypad.
+Write its name as `Num 0`.
 It types the digit only while Num Lock is on.
 
 ##### Num1
 
 Represents the 1 key of the numeric keypad.
+Write its name as `Num 1`.
 It types the digit only while Num Lock is on.
 
 ##### Num2
 
 Represents the 2 key of the numeric keypad.
+Write its name as `Num 2`.
 It types the digit only while Num Lock is on.
 
 ##### Num3
 
 Represents the 3 key of the numeric keypad.
+Write its name as `Num 3`.
 It types the digit only while Num Lock is on.
 
 ##### Num4
 
 Represents the 4 key of the numeric keypad.
+Write its name as `Num 4`.
 It types the digit only while Num Lock is on.
 
 ##### Num5
 
 Represents the 5 key of the numeric keypad.
+Write its name as `Num 5`.
 It types the digit only while Num Lock is on.
 
 ##### Num6
 
 Represents the 6 key of the numeric keypad.
+Write its name as `Num 6`.
 It types the digit only while Num Lock is on.
 
 ##### Num7
 
 Represents the 7 key of the numeric keypad.
+Write its name as `Num 7`.
 It types the digit only while Num Lock is on.
 
 ##### Num8
 
 Represents the 8 key of the numeric keypad.
+Write its name as `Num 8`.
 It types the digit only while Num Lock is on.
 
 ##### Num9
 
 Represents the 9 key of the numeric keypad.
+Write its name as `Num 9`.
 It types the digit only while Num Lock is on.
 
 ##### Num Del
 
 Represents the Delete and decimal point key of the numeric keypad.
+Write its name as `Num Del`.
 It types the decimal point while Num Lock is on, and deletes while it is off.
 
 ##### Num Enter
 
 Represents the Enter key of the numeric keypad.
+Write its name as `Num Enter`.
 Use it for applications that treat it differently from `Enter`.
 
 ##### Pause
@@ -853,26 +933,31 @@ Use it for applications that react to Pause or Break.
 ##### Pg Dn
 
 Represents the Page Down key.
+Write its name as `PgDn`.
 Also accepted as `PageDown` or `Page Down`.
 
 ##### Pg Up
 
 Represents the Page Up key.
+Write its name as `PgUp`.
 Also accepted as `PageUp` or `Page Up`.
 
 ##### Prt Sc
 
 Represents the Print Screen key.
+Write its name as `PrtSc`.
 Also accepted as `PrintScreen`, `Print Screen`, or `Prnt Scrn`.
 
 ##### R Alt
 
 Represents the right Alt key, which is AltGr on many keyboards.
+Write its name as `RAlt`.
 Also accepted as `RightAlt` or `Right Alt`.
 
 ##### R Ctrl
 
 Represents the right Control key.
+Write its name as `RCtrl`.
 Also accepted as `RControl` or `Right Ctrl`.
 
 ##### Right
@@ -883,11 +968,13 @@ Use it to move the cursor or selection right.
 ##### R Shift
 
 Represents the Right Shift key.
+Write its name as `RShift`.
 Hold it with `Sticky` to combine it with another key.
 
 ##### R Win
 
 Represents the right Windows key.
+Write its name as `RWin`.
 Hold it with `Sticky` to combine it with another key.
 
 ##### Scroll

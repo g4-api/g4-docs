@@ -19,6 +19,7 @@ Automation scripts can control the cursor position for native desktop applicatio
 | Pointer-Offset Movement    | Moves the mouse cursor relative to its current position when OffsetX or OffsetY is non-zero and no element is targeted.              |
 | Element-Targeted Movement  | Moves the cursor to the alignment point on a target UI element bounding box, adjusted by optional OffsetX and OffsetY pixel offsets. |
 | Combined Coordinate+Offset | Applies coordinate movement first, then pointer-offset movement when both X/Y and OffsetX/OffsetY are non-zero without an element.   |
+| Safe Guard                 | Fails with an error when the session has no UIA driver. The pointer does not move.                                                   |
 
 ### Usage in RPA
 
