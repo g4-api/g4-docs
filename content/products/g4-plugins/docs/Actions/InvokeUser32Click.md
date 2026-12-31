@@ -18,6 +18,7 @@ Automation scripts can interact with native UI elements in desktop applications 
 | Native Click Action       | Executes click actions using the User32 API for native Windows UI elements.                              |
 | Coordinate-based Clicking | Supports clicking at specific (X, Y) coordinates when no target element is provided.                     |
 | Element-specific Clicking | Moves the mouse to a target element with configurable offsets and alignment before performing the click. |
+| Safe Guard                | Fails with an error when the session has no UIA driver. No click is sent.                                |
 
 ### Usage in RPA
 

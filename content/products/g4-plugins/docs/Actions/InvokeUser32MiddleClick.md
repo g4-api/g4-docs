@@ -20,6 +20,7 @@ Element alignment and pixel offsets provide precise control over the click locat
 | Coordinate Targeting | Moves the pointer to absolute viewport coordinates before performing the middle click.     |
 | Element Targeting    | Locates a UI Automation element and moves to its selected alignment point before clicking. |
 | Position Adjustment  | Applies horizontal and vertical pixel offsets to an element alignment point.               |
+| Safe Guard           | Fails with an error when the session has no UIA driver. No click is sent.                  |
 
 ### Usages in RPA
 
